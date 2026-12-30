@@ -1,0 +1,79 @@
+{
+  "_note": "South Africa constants that no free feed publishes live. Each value carries its source; tariff values are annual (1 April).",
+  "user_agent": "Mozilla/5.0 (gb-grid-dashboard open-data research)",
+  "timezone": "Africa/Johannesburg",
+  "eskom_portal_uploads": "https://www.eskom.co.za/dataportal/wp-content/uploads",
+  "eskom_files": {
+    "station_build_up": "Station_Build_Up.csv",
+    "demand": "System_hourly_actual_and_forecasted_demand.csv",
+    "breakdowns": "Hourly_UCLF_and_OCLF_Trend.csv",
+    "renewables_month": "Hourly_Generation.csv",
+    "weekly_eaf": "Weekly_Eskom_generation_capacity_breakdown.csv"
+  },
+  "loadshedding_status_url": "https://loadshedding.eskom.co.za/LoadShedding/GetStatus",
+
+  "homeflex": {
+    "_source": "Eskom Schedule of Standard Prices 1 April 2026 (FY2027), Table 13 Homeflex non-local authority, c/kWh VAT incl",
+    "url": "https://www.eskom.co.za/distribution/wp-content/uploads/2026/03/20260226-Schedule-of-standard-prices-for-01-April-2026-Public-1.pdf",
+    "high": { "peak": 847.10, "standard": 259.19, "offpeak": 190.83 },
+    "low":  { "peak": 394.55, "standard": 245.51, "offpeak": 190.83 },
+    "other_c_per_kwh": { "legacy": 28.50, "network_demand": 32.98, "ancillary": 0.52 },
+    "fixed_r_per_day": { "service_admin": 6.60, "network_capacity_homeflex1": 15.17, "generation_capacity_homeflex1": 1.25 }
+  },
+  "tou": {
+    "_source": "Read from Figure 2 (TOU periods, Appendix A par. 48) of the same schedule. Hours are SAST hour-beginning. Checked 30 Dec 2026 against the Tariffs and Charges Booklet 2026/27, Appendix A: 3-hour evening peak in both seasons.",
+    "high_season_months": [6, 7, 8],
+    "high": {
+      "weekday":  { "peak": [6, 7, 17, 18, 19], "standard": [8, 9, 10, 11, 12, 13, 14, 15, 16, 20, 21] },
+      "saturday": { "peak": [], "standard": [7, 8, 9, 10, 11, 17, 18] },
+      "sunday":   { "peak": [], "standard": [17, 18] }
+    },
+    "low": {
+      "weekday":  { "peak": [7, 8, 18, 19, 20], "standard": [6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 21] },
+      "saturday": { "peak": [], "standard": [7, 8, 9, 10, 11, 18, 19] },
+      "sunday":   { "peak": [], "standard": [18, 19] }
+    }
+  },
+
+  "emission_factors_t_per_mwh": {
+    "_source": "Eskom Integrated Report: coal fleet ~1.04 tCO2/MWh sent out; diesel OCGT ~0.75 (IPCC diesel 74.1 kg/GJ at ~35% efficiency); gas ~0.45. Nuclear, hydro, RE and Cahora Bassa imports 0",
+    "coal": 1.04, "ocgt_diesel": 0.75, "gas": 0.45
+  },
+  "breakdown_thresholds_mw": {
+    "_source": "Eskom winter/summer outlooks plan around unplanned outage (UCLF+OCLF) scenarios of 13,000 / 15,000 / 17,000 MW; load-shedding risk rises above ~15,000 MW",
+    "comfortable": 13000, "watch": 15000, "high_risk": 17000
+  },
+  "wind_sites": {
+    "_source": "Main SA wind clusters (REIPPPP project locations), weights ~ installed MW",
+    "sites": [
+      { "name": "Jeffreys Bay / Kouga", "lat": -34.05, "lon": 24.90, "mw": 600 },
+      { "name": "Cookhouse / Amakhala", "lat": -32.75, "lon": 25.80, "mw": 800 },
+      { "name": "West Coast (Darling, Hopefield)", "lat": -33.10, "lon": 18.30, "mw": 500 },
+      { "name": "Loeriesfontein / Karoo W", "lat": -30.60, "lon": 19.50, "mw": 900 },
+      { "name": "Noupoort / De Aar", "lat": -31.20, "lon": 24.90, "mw": 600 },
+      { "name": "Komsberg / Sutherland", "lat": -32.40, "lon": 20.60, "mw": 900 }
+    ]
+  },
+  "solar_sites": {
+    "_source": "Northern Cape solar parks (Upington, Kathu, De Aar, Prieska)",
+    "points": [
+      { "name": "Upington", "lat": -28.40, "lon": 21.25, "w": 1 },
+      { "name": "Kathu", "lat": -27.70, "lon": 23.05, "w": 1 },
+      { "name": "De Aar", "lat": -30.65, "lon": 24.00, "w": 1 },
+      { "name": "Prieska", "lat": -29.67, "lon": 22.75, "w": 1 }
+    ]
+  },
+  "population_points": {
+    "_source": "Largest metros, weights ~ population (Stats SA Census 2022, millions)",
+    "points": [
+      { "name": "Johannesburg", "lat": -26.20, "lon": 28.05, "w": 4.8 },
+      { "name": "Cape Town", "lat": -33.92, "lon": 18.42, "w": 4.8 },
+      { "name": "eThekwini (Durban)", "lat": -29.86, "lon": 31.03, "w": 4.2 },
+      { "name": "Ekurhuleni", "lat": -26.17, "lon": 28.33, "w": 4.1 },
+      { "name": "Tshwane (Pretoria)", "lat": -25.75, "lon": 28.19, "w": 4.0 },
+      { "name": "Nelson Mandela Bay", "lat": -33.96, "lon": 25.60, "w": 1.2 },
+      { "name": "Mangaung", "lat": -29.10, "lon": 26.20, "w": 0.8 }
+    ]
+  },
+  "solar_performance_ratio": 0.80
+}

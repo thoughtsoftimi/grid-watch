@@ -1,0 +1,88 @@
+{
+  "_note": "Constants the free sources do not publish. Every value carries its source; update the ones marked 'annual' each April.",
+  "user_agent": "gb-grid-dashboard/0.1 (open-data research)",
+  "history_days": 28,
+
+  "gas_plant_efficiency": { "value": 0.50, "source": "Typical CCGT HHV efficiency; BEIS/DESNZ Electricity Generation Costs 2023 uses ~0.49-0.54" },
+  "gas_emission_factor_t_per_mwh_th": { "value": 0.18293, "source": "DESNZ GHG conversion factors 2025, natural gas, gross CV, kgCO2e/kWh 0.18293" },
+  "gas_price_p_per_therm_fallback": { "value": 85.0, "source": "Fallback only, used when the National Gas SAP download fails. 1 therm = 29.3071 kWh" },
+  "uka_price_gbp_per_t": { "value": 40.0, "source": "UK ETS allowance price. No free live API: set it by hand from ICE settlement or the DESNZ carbon price page" },
+  "carbon_price_support_gbp_per_t": { "value": 18.0, "source": "HM Treasury Carbon Price Support rate, frozen at £18/tCO2" },
+
+  "national_gas": { "sap_id": "PUBOB603", "_source": "National Gas publications catalogue: PUBOB603 = 'SAP, Actual Day' (p/kWh)" },
+  "gas_gwh_per_mcm": { "value": 11.0, "source": "Calorific value ~39.6 MJ/m3 / 3.6 = ~11.0 GWh per million m3. National Gas publishes daily CV by LDZ; set this to the NTS average" },
+
+  "ro_gbp_per_mwh": { "value": 32.0, "source": "annual. Obligation level (ROCs/MWh, DESNZ 'RO level calculations 2026 to 2027') x buy-out price (£69.34/ROC 2026-27, Ofgem). Recompute each April" },
+  "fit_gbp_per_mwh": { "value": 6.0, "source": "annual. Ofgem FiT levelisation: annual FiT cost / GB supply volume" },
+
+  "nes_minimum_inertia_gva_s": { "value": 120, "source": "NESO operability strategy: minimum system inertia target (GVA.s); check the latest Operability Strategy Report" },
+  "inertia_h_constants_s": {
+    "_source": "Typical inertia constants on machine MVA, from NESO/National Grid System Operability Framework and IEEE literature; MW converted to MVA at pf 0.85",
+    "CCGT": 6.0, "OCGT": 4.0, "NUCLEAR": 4.0, "BIOMASS": 4.0, "COAL": 4.0, "OIL": 4.0, "NPSHYD": 3.0, "PS": 4.5, "OTHER": 2.0
+  },
+  "inertia_demand_side_gva_s_per_gw": { "value": 1.7, "source": "Embedded motors and small synchronous plant; NESO estimates demand-side inertia at ~1.5-2 GVA.s per GW of demand" },
+
+  "emission_factors_g_per_kwh": {
+    "_source": "NESO Carbon Intensity API methodology (v2.x) generation emission factors",
+    "CCGT": 394, "OCGT": 651, "COAL": 937, "OIL": 935, "BIOMASS": 120, "OTHER": 300,
+    "NUCLEAR": 0, "WIND": 0, "NPSHYD": 0, "PS": 0, "SOLAR": 0,
+    "France": 53, "Netherlands": 474, "Belgium": 179, "Norway": 0, "Denmark": 136, "Ireland": 458, "Northern Ireland": 458
+  },
+
+  "interconnectors": {
+    "INTFR":   { "name": "IFA",       "country": "France" },
+    "INTIFA2": { "name": "IFA2",      "country": "France" },
+    "INTELEC": { "name": "ElecLink",  "country": "France" },
+    "INTNED":  { "name": "BritNed",   "country": "Netherlands" },
+    "INTNEM":  { "name": "Nemo",      "country": "Belgium" },
+    "INTNSL":  { "name": "North Sea Link", "country": "Norway" },
+    "INTVKL":  { "name": "Viking",    "country": "Denmark" },
+    "INTEW":   { "name": "East-West", "country": "Ireland", "sem": true },
+    "INTGRNL": { "name": "Greenlink", "country": "Ireland", "sem": true },
+    "INTIRL":  { "name": "Moyle",     "country": "Northern Ireland", "sem": true }
+  },
+
+  "battery_unit_regex": "(BESS|BATT|BAT[0-9-]|-BAT|BTRY|STOR)",
+
+  "wind_sites": {
+    "_source": "Large GB wind clusters, weights ~ installed MW (DESNZ REPD). Used for the Weather card and for wind beyond the Elexon WINDFOR horizon",
+    "sites": [
+      { "name": "Dogger Bank",      "lat": 54.75, "lon": 2.00,  "mw": 3600 },
+      { "name": "Hornsea",          "lat": 53.90, "lon": 1.80,  "mw": 2600 },
+      { "name": "East Anglia",      "lat": 52.40, "lon": 2.40,  "mw": 2500 },
+      { "name": "Thames Estuary",   "lat": 51.60, "lon": 1.50,  "mw": 1500 },
+      { "name": "Irish Sea (Walney)","lat": 54.05, "lon": -3.50, "mw": 1900 },
+      { "name": "Moray Firth",      "lat": 58.20, "lon": -2.90, "mw": 1550 },
+      { "name": "Firth of Forth",   "lat": 56.60, "lon": -1.80, "mw": 1600 },
+      { "name": "Scottish onshore", "lat": 55.70, "lon": -4.20, "mw": 9000 },
+      { "name": "Welsh/English onshore","lat": 52.50, "lon": -3.50, "mw": 3000 }
+    ],
+    "power_curve_ms": { "cut_in": 3.0, "rated": 12.5, "cut_out": 25.0 }
+  },
+  "population_points": {
+    "_source": "Largest GB demand centres, weights ~ population (ONS mid-year estimates, millions)",
+    "points": [
+      { "name": "London",     "lat": 51.51, "lon": -0.13, "w": 9.0 },
+      { "name": "Birmingham", "lat": 52.48, "lon": -1.90, "w": 2.9 },
+      { "name": "Manchester", "lat": 53.48, "lon": -2.24, "w": 2.8 },
+      { "name": "Leeds",      "lat": 53.80, "lon": -1.55, "w": 1.9 },
+      { "name": "Glasgow",    "lat": 55.86, "lon": -4.25, "w": 1.8 },
+      { "name": "Bristol",    "lat": 51.45, "lon": -2.59, "w": 1.1 },
+      { "name": "Newcastle",  "lat": 54.98, "lon": -1.61, "w": 1.1 },
+      { "name": "Cardiff",    "lat": 51.48, "lon": -3.18, "w": 0.9 }
+    ]
+  },
+  "solar_performance_ratio": { "value": 0.80, "source": "Typical PV performance ratio; converts horizontal irradiance to kWh/kWp" },
+
+  "agile_product": "AGILE-24-10-01",
+  "agile_regions": { "A": "Eastern England", "B": "East Midlands", "C": "London", "D": "Merseyside and N Wales", "E": "West Midlands", "F": "North East", "G": "North West", "H": "Southern", "J": "South East", "K": "South Wales", "L": "South West", "M": "Yorkshire", "N": "South Scotland", "P": "North Scotland" },
+
+  "neso_resources": {
+    "embedded_forecast": "db6c038f-98af-4570-ab60-24d71ebd0ae5",
+    "balancing_costs":   "1d040751-f77f-4641-9130-d49f8cbfe54f",
+    "constraint_breakdown": "4136a8e2-07c5-4784-8096-28999447a16e"
+  },
+  "lccc_resources": {
+    "cfd_actual": "37d1bef4-55d7-4b8e-8a47-1d24b123a20e"
+  }
+}
